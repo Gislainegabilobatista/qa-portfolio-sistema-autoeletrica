@@ -14,29 +14,39 @@
 ### Protótipo Validado — Módulo 01 (Pessoa Física)
 ![Tela de Cadastro PF](Layout_cadastro_cliente_oficina_autoeletrica.png)
 
+### Cenários e Casos de Teste (CT)
+* **CT-01:** Cadastro PF válido apenas para orçamento (salva apenas com os campos obrigatórios `*` vermelho preenchidos) — 🟢 Passou
+* **CT-02:** Bloqueio ao tentar salvar orçamento PF sem campo obrigatório (ex: *Placa* ou *Telefone* em branco) — 🟢 Passou
+* **CT-03:** Aprovação de serviço PF com dados fiscais e endereço completos (`*` azul preenchidos) — 🟢 Passou
+* **CT-04:** Bloqueio ao tentar aprovar serviço PF sem CPF ou Endereço preenchidos — 🟢 Passou
+* **CT-05:** Cadastro PF completo deixando o campo opcional *RG* em branco (deve salvar normalmente) — 🟢 Passou
 ---
 
 ## 📋 Especificação de Requisitos — Módulo 02: Cadastro de Cliente (Pessoa Jurídica / Frotas)
 
-### História de Usuário (RF-05 a RF-08)
+### História de Usuário
 **Como** atendente da oficina autoelétrica,  
 **Quero** registrar empresas e frotas com dados básicos para orçamento inicial, exigindo dados fiscais apenas na aprovação do serviço,  
 **Para** agilizar cotações corporativas e separar informações operacionais do motorista dos dados fiscais da NF-e.
 
-### Requisitos Funcionais
-* **RF-05 (Orçamento PJ — Obrigatórios `*` vermelho):** Razão Social, Contato/Responsável, Telefone/WhatsApp e E-mail (Nome Fantasia é opcional).
-* **RF-06 (Veículo da Frota — Obrigatórios `*` vermelho):** Marca, Modelo, Ano, Cor e Placa. Os campos *ID Frota* e *Motorista Responsável / Apelido* são opcionais e aparecem **somente na Ordem de Serviço**, nunca na NF-e.
-* **RF-07 (Dados Fiscais — Obrigatórios na aprovação/NF-e `*` azul):** CNPJ, Inscrição Estadual (IE) ou opção *Isento de IE*, e Endereço Completo (CEP, Rua, Número, Bairro, Cidade, UF).
-* **RF-08 (Validações):** Validar dígitos verificadores do CNPJ e bloquear o campo de texto da IE quando *Isento de IE* estiver marcado.
+### Requisitos Funcionais (RF)
+* **RF-05 (Dados para Orçamento):** O sistema deve permitir o pré-cadastro rápido exigindo apenas *Razão Social*, *Contato/Responsável*, *Telefone/WhatsApp* e *E-mail* (Nome Fantasia é opcional).
+* **RF-06 (Veículo da Frota):** O sistema deve vincular o veículo exigindo *Marca*, *Modelo*, *Ano*, *Cor* e *Placa*, permitindo os campos opcionais *ID Frota* e *Motorista Responsável / Apelido*.
+* **RF-07 (Dados Fiscais para Aprovação/NF-e):** O sistema deve exigir *CNPJ*, *Inscrição Estadual (IE)* (ou opção *Isento de IE*) e *Endereço Completo* (CEP, Rua, Número, Bairro, Cidade, UF) para liberar a Ordem de Serviço e a Nota Fiscal.
 
-### Casos de Teste Executados (CT-06 a CT-11)
+### Regras de Negócio (RN)
+* **RN-04 (Segregação Operacional vs. Fiscal):** O campo *Motorista Responsável / Apelido* deve ser exibido exclusivamente na Ordem de Serviço e no orçamento interno, nunca sendo enviado para a Nota Fiscal Eletrônica (NF-e).
+* **RN-05 (Isenção de Inscrição Estadual):** Ao marcar a opção *Isento de IE*, o sistema deve bloquear automaticamente o campo de texto da Inscrição Estadual e permitir a aprovação da OS.
+* **RN-06 (Validação de CNPJ):** O sistema deve validar o formato e os dígitos verificadores do CNPJ antes de concluir a aprovação fiscal.
+
+### Protótipo Validado (Layout PJ)
+![Tela de Cadastro PJ](Layout_cadastro_cliente_oficina_autoeletrica_pj.png)
+
+### Cenários e Casos de Teste (CT)
 * **CT-06:** Cadastro PJ válido apenas para orçamento (salva sem CNPJ e sem endereço) — 🟢 Passou
 * **CT-07:** Bloqueio ao tentar salvar orçamento PJ sem Contato ou Placa — 🟢 Passou
 * **CT-08:** Aprovação de serviço PJ com CNPJ válido, IE e endereço completos — 🟢 Passou
 * **CT-09:** Aprovação marcando *Isento de IE* (bloqueia campo IE e libera OS) — 🟢 Passou
 * **CT-10:** Bloqueio ao tentar aprovar serviço com CNPJ inválido — 🟢 Passou
 * **CT-11:** Segregação de dados: *Motorista / Apelido* exibido na OS e omitido na NF-e — 🟢 Passou
-Use o código com cuidado.
 
-### Protótipo Validado (Layout PJ)
-![Tela de Cadastro PJ](Layout_cadastro_cliente_oficina_autoeletrica_pj.png)
