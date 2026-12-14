@@ -30,7 +30,7 @@
 * **RF-08 (Validações):** O sistema deve validar os dígitos verificadores do CNPJ e bloquear o campo de texto da Inscrição Estadual caso a opção *Isento de IE* seja marcada.
 
 ### Protótipo Validado — Módulo 02 (Pessoa Jurídica)
-![Tela de Cadastro PJ](Layout_cadastro_cliente_pj_oficina_autoeletrica.png)
+![Tela de Cadastro PJ](Layout_cadastro_cliente_oficina_autoeletrica_pj.png)
 
 ### Cenários e Casos de Teste (CT-06 a CT-11)
 
