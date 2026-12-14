@@ -49,4 +49,4 @@
 * **CT-09:** Aprovação marcando *Isento de IE* (bloqueia campo IE e libera OS) — 🟢 Passou
 * **CT-10:** Bloqueio ao tentar aprovar serviço com CNPJ inválido — 🟢 Passou
 * **CT-11:** Segregação de dados: *Motorista / Apelido* exibido na OS e omitido na NF-e — 🟢 Passou
-
+* **CT-12:** Adicionar múltiplos veículos (ex: 3 caminhões com placas e motoristas/apelidos distintos) dentro de um único cadastro de CNPJ — 🟢 Passou
