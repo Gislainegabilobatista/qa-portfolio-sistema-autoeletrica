@@ -39,4 +39,4 @@
 Use o código com cuidado.
 
 ### Protótipo Validado (Layout PJ)
-![Tela de Cadastro PJ](Layout_cadastro_cliente_pj.png)
+![Tela de Cadastro PJ](Layout_cadastro_cliente_oficina_autoeletrica_pj.png)
