@@ -18,27 +18,25 @@
 
 ## 📋 Especificação de Requisitos — Módulo 02: Cadastro de Cliente (Pessoa Jurídica / Frotas)
 
-**História de Usuário (RF-05 a RF-08):**  
+### História de Usuário (RF-05 a RF-08)
 **Como** atendente da oficina autoelétrica,  
-**Quero** cadastrar empresas e frotas com dados básicos para orçamento inicial, exigindo dados fiscais (CNPJ, Inscrição Estadual e Endereço) apenas na aprovação do serviço,  
-**Para** agilizar cotações corporativas e separar informações operacionais (motorista/apelido) dos dados fiscais da NF-e.
+**Quero** registrar empresas e frotas com dados básicos para orçamento inicial, exigindo dados fiscais apenas na aprovação do serviço,  
+**Para** agilizar cotações corporativas e separar informações operacionais do motorista dos dados fiscais da NF-e.
 
-### Requisitos Funcionais e Regras de Negócio
-* **RF-05 (Dados para Orçamento - Obrigatórios `*` vermelho):** Razão Social, Nome do Contato/Responsável, Telefone/WhatsApp e E-mail (Nome Fantasia é opcional).
-* **RF-06 (Veículo da Frota - Obrigatórios `*` vermelho):** Marca, Modelo, Ano, Cor e Placa. Os campos *ID Frota* e *Motorista Responsável / Apelido* são opcionais e exibidos **apenas na Ordem de Serviço**, nunca na Nota Fiscal.
-* **RF-07 (Dados Fiscais - Obrigatórios apenas na aprovação/NF-e `*` azul):** CNPJ, Inscrição Estadual (IE) ou opção *Isento de IE*, e Endereço Completo (CEP, Rua, Número, Bairro, Cidade, UF).
-* **RF-08 (Validações):** O sistema deve validar os dígitos verificadores do CNPJ e bloquear o campo de texto da Inscrição Estadual caso a opção *Isento de IE* seja marcada.
+### Requisitos Funcionais
+* **RF-05 (Orçamento PJ — Obrigatórios `*` vermelho):** Razão Social, Contato/Responsável, Telefone/WhatsApp e E-mail (Nome Fantasia é opcional).
+* **RF-06 (Veículo da Frota — Obrigatórios `*` vermelho):** Marca, Modelo, Ano, Cor e Placa. Os campos *ID Frota* e *Motorista Responsável / Apelido* são opcionais e aparecem **somente na Ordem de Serviço**, nunca na NF-e.
+* **RF-07 (Dados Fiscais — Obrigatórios na aprovação/NF-e `*` azul):** CNPJ, Inscrição Estadual (IE) ou opção *Isento de IE*, e Endereço Completo (CEP, Rua, Número, Bairro, Cidade, UF).
+* **RF-08 (Validações):** Validar dígitos verificadores do CNPJ e bloquear o campo de texto da IE quando *Isento de IE* estiver marcado.
+
+### Casos de Teste Executados (CT-06 a CT-11)
+* **CT-06:** Cadastro PJ válido apenas para orçamento (salva sem CNPJ e sem endereço) — 🟢 Passou
+* **CT-07:** Bloqueio ao tentar salvar orçamento PJ sem Contato ou Placa — 🟢 Passou
+* **CT-08:** Aprovação de serviço PJ com CNPJ válido, IE e endereço completos — 🟢 Passou
+* **CT-09:** Aprovação marcando *Isento de IE* (bloqueia campo IE e libera OS) — 🟢 Passou
+* **CT-10:** Bloqueio ao tentar aprovar serviço com CNPJ inválido — 🟢 Passou
+* **CT-11:** Segregação de dados: *Motorista / Apelido* exibido na OS e omitido na NF-e — 🟢 Passou
+Use o código com cuidado.
 
 ### Protótipo Validado — Módulo 02 (Pessoa Jurídica)
-![Tela de Cadastro PJ](Layout_cadastro_cliente_oficina_autoeletrica_pj.png)
-
-### Cenários e Casos de Teste (CT-06 a CT-11)
-
-| ID | Cenário de Teste | Resultado Esperado | Status |
-| :--- | :--- | :--- | :--- |
-| **CT-06** | Cadastro PJ válido apenas para orçamento | Salva pré-cadastro sem exigir CNPJ e endereço | 🟢 Passou |
-| **CT-07** | Tentativa de salvar orçamento PJ sem Contato ou Placa | Bloqueia salvamento e alerta campo obrigatório | 🟢 Passou |
-| **CT-08** | Aprovação de serviço PJ com CNPJ válido e IE | Libera Ordem de Serviço e emissão de NF-e | 🟢 Passou |
-| **CT-09** | Aprovação marcando "Isento de IE" | Bloqueia campo de IE e permite aprovar o serviço | 🟢 Passou |
-| **CT-10** | Aprovação com CNPJ inválido | Bloqueia aprovação e alerta erro nos dígitos verificadores | 🟢 Passou |
-| **CT-11** | Segregação operacional vs. fiscal (Motorista/Apelido) | Exibe motorista/apelido na OS, mas omite na NF-e | 🟢 Passou |
+![Tela de Cadastro PJ](Layout_cadastro_cliente_pj_oficina_autoeletrica.png)
