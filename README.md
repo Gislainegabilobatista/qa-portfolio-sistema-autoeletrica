@@ -30,10 +30,10 @@
 **Para** agilizar cotações corporativas e separar informações operacionais do motorista dos dados fiscais da NF-e.
 
 ### Requisitos Funcionais (RF)
-* **RF-05 (Dados para Orçamento):** O sistema deve permitir o pré-cadastro rápido exigindo apenas *Razão Social*, *Contato/Responsável*, *Telefone/WhatsApp* e *E-mail* (Nome Fantasia é opcional).
-* **RF-06 (Veículo da Frota):** O sistema deve vincular o veículo exigindo *Marca*, *Modelo*, *Ano*, *Cor* e *Placa*, permitindo os campos opcionais *ID Frota* e *Motorista Responsável / Apelido*.
+* **RF-05 (Dados da Empresa para Orçamento):** O sistema deve permitir o pré-cadastro rápido exigindo apenas *Razão Social*, *Contato/Responsável da Empresa*, *Telefone/WhatsApp* e *E-mail* (*Nome Fantasia* é opcional).
+* **RF-06 (Veículos da Frota e Múltiplos Vínculos):** O sistema deve exigir *Marca*, *Modelo*, *Ano*, *Cor* e *Placa* para cada veículo, permitindo os campos opcionais *ID Frota*, *Motorista Responsável / Apelido* e *Telefone do Motorista*. Deve disponibilizar o botão `+ Adicionar Veículo` para vincular múltiplos veículos ao mesmo CNPJ.
 * **RF-07 (Dados Fiscais para Aprovação/NF-e):** O sistema deve exigir *CNPJ*, *Inscrição Estadual (IE)* (ou opção *Isento de IE*) e *Endereço Completo* (CEP, Rua, Número, Bairro, Cidade, UF) para liberar a Ordem de Serviço e a Nota Fiscal.
-
+  
 ### Regras de Negócio (RN)
 * **RN-04 (Segregação Operacional vs. Fiscal):** O campo *Motorista Responsável / Apelido* deve ser exibido exclusivamente na Ordem de Serviço e no orçamento interno, nunca sendo enviado para a Nota Fiscal Eletrônica (NF-e).
 * **RN-05 (Isenção de Inscrição Estadual):** Ao marcar a opção *Isento de IE*, o sistema deve bloquear automaticamente o campo de texto da Inscrição Estadual e permitir a aprovação da OS.
