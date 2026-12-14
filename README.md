@@ -38,5 +38,5 @@
 * **CT-11:** Segregação de dados: *Motorista / Apelido* exibido na OS e omitido na NF-e — 🟢 Passou
 Use o código com cuidado.
 
-### Protótipo Validado — Módulo 02 (Pessoa Jurídica)
-![Tela de Cadastro PJ](Layout_cadastro_cliente_pj_oficina_autoeletrica.png)
+### Protótipo Validado (Layout PJ)
+![Tela de Cadastro PJ](Layout_cadastro_cliente_pj.png)
